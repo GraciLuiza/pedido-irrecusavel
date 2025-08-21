@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Pedido Irrecusável</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f9f5ff;
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  overflow: hidden;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: typing 3s steps(30) forwards, blink-caret 0.75s step-end infinite;
+  border-right: 3px solid black;
+}
+
+@keyframes typing { to { width: 100%; } }
+@keyframes blink-caret { 50% { border-color: transparent; } }
+
+.button-wrapper {
+  position: relative;
+  width: 340px;
+  height: 60px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 40px;
+  z-index: 2;
+}
+
+button {
+  width: 140px;
+  height: 60px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#yesBtn {
+  background-color: #06d6a0;
+  color: white;
+}
+#yesBtn:hover {
+  background-color: #04b383;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(4,179,131, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(4,179,131,0); }
+  100% { box-shadow: 0 0 0 0 rgba(4,179,131,0); }
+}
+
+#noBtn {
+  background-color: #ff6b6b;
+  color: white;
+  position: absolute;
+  left: 180px;
+  top: 0;
+  z-index: 1000;
+}
+#noBtn:hover {
+  background-color: #e85c5c;
+}
+
+.hidden { display: none; }
+
+.bouquet {
+  margin-top: 30px;
+  font-size: 1.5rem;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 1s ease, transform 1s ease;
+  text-align: center;
+  z-index: 1;
+}
+
+.bouquet.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.bouquet img {
+  width: 500px;
+  margin-top: 20px;
+  animation: floatMagic 6s ease-in-out infinite;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+
+  mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+
+  box-shadow: 0 0 60px rgba(255,200,200,0.4), 0 0 100px rgba(255,200,200,0.2);
+}
+
+@keyframes floatMagic {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  25% { transform: translateY(-25px) rotate(2deg); }
+  50% { transform: translateY(-15px) rotate(-3deg); }
+  75% { transform: translateY(-20px) rotate(3deg); }
+}
+
+.heart {
+  position: absolute;
+  color: #c084fc;
+  pointer-events: none;
+  animation: floatUp 8s linear forwards;
+  opacity: 0;
+  text-shadow: 0 0 8px #c084fc, 0 0 16px #e0b3ff;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.2) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<h1 id="text"></h1>
+
+<div class="button-wrapper" id="buttonWrapper">
+  <button id="yesBtn">Sim 💚</button>
+  <button id="noBtn">Não ❌</button>
+</div>
+
+<div id="surprise" class="hidden bouquet">
+  <p id="bouquetText" class="bouquet-text"></p>
+  <img src="https://media.istockphoto.com/id/155357427/pt/foto/bouquet.jpg?s=612x612&w=0&k=20&c=kmIssJSDZo4Ei6s9pwrKoVQNTOIy55JVMRIRFEZvVRw=" alt="Buquê de flores">
+</div>
+
+<audio id="music" src="https://www.myinstants.com/media/sounds/romantic-keyboard.mp3"></audio>
+
+<script>
+const text = document.getElementById("text");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const surprise = document.getElementById("surprise");
+const bouquetText = document.getElementById("bouquetText");
+const music = document.getElementById("music");
+
+// Máquina de escrever
+function typeText(element, fullText, speed) {
+  let i = 0;
+  const interval = setInterval(() => {
+    if(i < fullText.length){ element.textContent += fullText[i]; i++; }
+    else clearInterval(interval);
+  }, speed);
+}
+typeText(text, "Rocco, você quer ficar comigo patoda vida? 😘💏", 100);
+
+// Clique no SIM
+yesBtn.addEventListener("click", () => {
+  document.getElementById("buttonWrapper").classList.add("hidden");
+  surprise.classList.remove("hidden");
+  setTimeout(() => surprise.classList.add("show"), 50);
+
+  bouquetText.textContent = "Toma aqui seu buquê meu benzinho 🤝";
+
+  music.currentTime = 0;
+  music.volume = 1;
+  music.play().catch(()=>{});
+
+  // Corações flutuantes
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    const emojis = ["💜","💖","💘"];
+    heart.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+
+    heart.style.left = `${Math.random() * window.innerWidth}px`;
+    heart.style.top = `${window.innerHeight}px`;
+    heart.style.fontSize = `${Math.random() * 1.5 + 0.5}rem`;
+    heart.style.animationDuration = `${Math.random() * 3 + 5}s`;
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }, 150);
+});
+
+// Função para mover o botão NÃO sem sobrepor o SIM
+function moveNoBtn() {
+  noBtn.style.position = "fixed";
+
+  const btnWidth = noBtn.offsetWidth;
+  const btnHeight = noBtn.offsetHeight;
+  const yesRect = yesBtn.getBoundingClientRect();
+  const margin = 10;
+
+  const minX = margin;
+  const maxX = window.innerWidth - btnWidth - margin;
+  const minY = margin;
+  const maxY = window.innerHeight - btnHeight - margin;
+
+  let newX, newY;
+  let attempts = 0;
+
+  do {
+    newX = Math.random() * (maxX - minX) + minX;
+    newY = Math.random() * (maxY - minY) + minY;
+    attempts++;
+  } while (
+    attempts < 100 &&
+    !(newX + btnWidth < yesRect.left || newX > yesRect.right ||
+      newY + btnHeight < yesRect.top || newY > yesRect.bottom)
+  );
+
+  noBtn.style.left = `${newX}px`;
+  noBtn.style.top = `${newY}px`;
+}
+
+// Botão NÃO foge do mouse
+document.addEventListener("mousemove", (e)=>{
+  const rect = noBtn.getBoundingClientRect();
+  const distance = Math.hypot(e.clientX - (rect.left + rect.width/2), e.clientY - (rect.top + rect.height/2));
+  if(distance < 120) moveNoBtn();
+});
+
+// Impede clicar no NÃO
+noBtn.addEventListener("click", e => e.preventDefault());
+</script>
+</body>
+</html>
